@@ -1,4 +1,5 @@
 import { Wallet, TrendingUp, TrendingDown } from "lucide-react";
+import "../styles/components/summary-cards.css";
 
 function SummaryCards() {
   return (

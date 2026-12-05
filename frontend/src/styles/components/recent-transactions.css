@@ -1,0 +1,45 @@
+.recent-transactions {
+  background-color: #fffdf8;
+  padding: 25px;
+  border-radius: 14px;
+  margin-top: 25px;
+  color: #59454d;
+}
+
+.recent-transactions ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recent-transactions li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.recent-transactions li:last-child {
+  border-bottom: none;
+}
+
+.recent-transactions li span {
+  flex: 1;
+  text-align: left;
+}
+
+.recent-transactions li .transaction-amount {
+  text-align: right;
+}
+
+.recent-transactions li .transaction-name {
+  font-weight: bold;
+}
+
+.recent-transactions li .transaction-category {
+  text-align: left;
+}
+
+.recent-transactions li .transaction-date {
+  color: #8d8d8d;
+} 

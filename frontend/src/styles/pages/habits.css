@@ -1,0 +1,66 @@
+.habit-summary {
+  background-color: #fffdf8;
+  padding: 25px;
+  border-radius: 14px;
+  margin-top: 25px;
+  color: #59454d;
+}
+
+.habit-summary h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.habit-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.habit-summary li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.habit-summary li:last-child {
+  border-bottom: none;
+}
+
+.habit-summary li span {
+  flex: 1;
+  text-align: left;
+}
+
+.habit-summary li .habit-status {
+  text-align: right;
+}
+.habit-completed {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.habit-progress {
+  width: 100%;
+  height: 20px;
+  margin-bottom: 10px;
+}
+.habit-progress-text {
+  font-size: 14px;
+  color: #8d8d8d;
+}
+.habit-incomplete {
+  color: #db0000;
+}
+
+.habit-completed {
+  color: green;
+}
+
+.habit-summary li input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+.checkbox {
+  margin-right: 10px;
+}

@@ -9,6 +9,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import "../styles/components/monthly-overview.css";
 
 const monthlyData = [
   { month: "Jul", income: 7, expenses: 4 },

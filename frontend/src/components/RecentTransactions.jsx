@@ -1,3 +1,5 @@
+import "../styles/components/recent-transactions.css";
+
 const transactions = [
         {
             id: 1,

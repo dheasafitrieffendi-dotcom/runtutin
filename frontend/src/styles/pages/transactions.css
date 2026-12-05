@@ -1,0 +1,9 @@
+.transactions-page {
+  width: 100%;
+  padding: 24px;
+}
+
+.transactions-page h1 {
+  font-size: 28px;
+  font-weight: 700;
+}

@@ -1,0 +1,17 @@
+.monthly-overview {
+  background-color: #fffdf8;
+  padding: 25px;
+  border-radius: 14px;
+  margin-top: 25px;
+  color: #59454d;
+}
+
+.monthly-overview h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.chart-container {
+  width: 100%;
+  height: 300px;
+}

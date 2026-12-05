@@ -1,3 +1,5 @@
+import "../styles/pages/habits.css";
+
 function Habits() {
   return (
     <div>
