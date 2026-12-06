@@ -1,0 +1,36 @@
+
+:root {
+  /* Brand Identity */
+  --color-primary: #D9A5AE;
+  --color-primary-hover: #C68F9A;
+
+  /* Accent Colors */
+  --color-terracotta: #a85b3a;
+  --color-terracotta-light: #F3E2D9;
+
+  --color-sage: #A9BEA5;
+  --color-sage-light: #E4EDE1;
+
+  --color-blush: #F2E1E4;
+  --color-lavender: #E9DFEB;
+
+  /* Background */
+  --color-background: #F4EFE5;
+  --color-surface: #FFFCF8;
+
+  /* Typography */
+  --color-text: #C77C5D;
+  --color-heading: #C77C5D;
+  --color-muted: #9B8B83;
+
+  /* Borders */
+  --color-border: #E8DED4;
+
+  /* Financial Indicators */
+  --color-income: #66896B;
+  --color-expense: #C77C5D;
+
+  /* UI */
+  --radius-card: 14px;
+  --radius-input: 9px;
+}

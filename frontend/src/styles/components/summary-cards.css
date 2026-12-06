@@ -60,12 +60,9 @@
   }
 
   .sidebar {
+    padding: 13px 20px 20px 10px;
     width: 100%;
     padding: 20px;
-  }
-
-  .sidebar h2 {
-    margin-bottom: 15px;
   }
 
   .sidebar ul {

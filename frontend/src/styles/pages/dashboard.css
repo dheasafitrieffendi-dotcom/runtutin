@@ -1,0 +1,45 @@
+.dashboard-page {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.dashboard-page h1 {
+  margin: 0 0 8px;
+  color: var(--color-terracotta);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.dashboard-page > p {
+  margin: 0 0 24px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.dashboard-summary-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dashboard-summary-container > .dashboard-summary {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .dashboard-summary-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-summary {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.dashboard-summary h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}

@@ -16,6 +16,7 @@
   display: flex;
   justify-content: space-between;
   padding: 12px 0;
+  gap : 50px;
   border-bottom: 1px solid #e0e0e0;
 }
 
@@ -43,3 +44,10 @@
 .recent-transactions li .transaction-date {
   color: #8d8d8d;
 } 
+
+@media (max-width: 640px) {
+  .recent-transactions li {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

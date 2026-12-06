@@ -1,9 +1,125 @@
+
 .transactions-page {
   width: 100%;
   padding: 24px;
+  box-sizing: border-box;
 }
 
 .transactions-page h1 {
+  margin: 0 0 8px;
+  color: var(--color-terracotta);
   font-size: 28px;
   font-weight: 700;
+}
+
+.transactions-page > p {
+  margin: 0 0 24px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.transaction-summary-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Form, filter, and history span both columns */
+.transaction-summary-container > .transaction-form,
+.transaction-summary-container > .transaction-filter,
+.transaction-summary-container > .transaction-list {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .transactions-page {
+    padding: 12px;
+  }
+
+  .transaction-summary-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =================================
+   TRANSACTIONS PAGE
+================================= */
+
+.transactions-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.transactions-page h1 {
+  margin: 0 0 8px;
+  color: var(--color-terracotta);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.transactions-page > p {
+  margin: 0 0 28px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* =================================
+   TRANSACTION SUMMARY
+================================= */
+
+.transaction-summary-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 1024px) {
+  .transactions-page h1 {
+    font-size: 26px;
+  }
+
+  .transaction-summary-container {
+    gap: 16px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 640px) {
+  .transactions-page h1 {
+    font-size: 24px;
+  }
+
+  .transactions-page > p {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .transaction-summary-container {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .transaction-summary {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 20px;
+  }
+
+  .transaction-summary h2 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
 }

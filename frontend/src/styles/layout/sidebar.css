@@ -1,12 +1,24 @@
 .sidebar {
   width: 250px;
-  background-color: #d9a5b3;
+  background-color: var(--color-blush);
   padding: 30px 20px;
 }
 
 .main-content {
   flex: 1;
   padding: 40px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 13px 20px 20px 10px;
+  justify-content: space-between;
+}
+
+.sidebar-toggle {
+  display: none;
 }
 
 .sidebar ul {
@@ -20,34 +32,90 @@
 }
 
 .sidebar h2 {
-  margin-bottom: 35px;
   font-size: 24px;
-  color: #59454d;
+  color: #66554E;
 }
 
 .sidebar ul {
   list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 .sidebar li a {
-  display: block;
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 12px;
   text-decoration: none;
-  color: #59454d;
-  padding: 12px 15px;
-  border-radius: 10px;
-  transition: all 0.3s ease;
+  color: var(--color-terracotta);
+  font-weight: 500;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .sidebar li a:hover {
-  background-color: #f5e3e7;
-  color: #8d5365;
+  background-color: var(--color-surface);
+  color: var(--color-terracotta);
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(102, 85, 78, 0.10);
 }
 
 .sidebar li a.active {
-  background-color: #f5f0e6;
-  color: #8d5365;
-  font-weight: bold;
+  background-color: var(--color-terracotta);
+  color: var(--color-surface);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(199, 124, 93, 0.20);
+}
+
+.sidebar li a.active:hover {
+  transform: translateX(5px);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    flex: none;
+    padding: 16px 20px;
+  }
+
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-blush);
+    border: none;
+    border-radius: 8px;
+    color: var(--color-terracotta);
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .sidebar nav {
+    display: none;
+  }
+
+  .sidebar.sidebar-open nav {
+    display: block;
+  }
+
+  .sidebar ul {
+    margin-top: 16px;
+    gap: 6px;
+  }
+
+  .sidebar li a {
+    padding: 12px;
+  }
+
+  .main-content {
+    padding: 20px 16px;
+  }
 }
