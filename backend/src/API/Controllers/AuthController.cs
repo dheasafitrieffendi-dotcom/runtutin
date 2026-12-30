@@ -30,7 +30,8 @@ public class AuthController : ControllerBase
 
         return Ok(new
         {
-            message = "Login success"
+            message = "Login success",
+            token = result
         });
     }
 }
