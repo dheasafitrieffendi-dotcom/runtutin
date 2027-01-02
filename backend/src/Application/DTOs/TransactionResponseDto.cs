@@ -2,7 +2,7 @@ namespace Application.DTOs;
 
 public class TransactionResponseDto
 {
-    public string Id { get; set; } = string.Empty;
+    public Guid Id { get; set; }
     public string Description { get; set; } = string.Empty;
     public decimal Amount { get; set; }
     public string Category { get; set; } = string.Empty;

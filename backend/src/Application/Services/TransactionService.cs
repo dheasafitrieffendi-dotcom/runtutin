@@ -9,11 +9,8 @@ namespace Application.Services;
 public class TransactionService
 {
     private readonly ITransactionRepository _transactionRepository;
-    private readonly TransactionIdEncryptionService _transactionIdEncryptionService;
-
-    public TransactionService(ITransactionRepository transactionRepository, TransactionIdEncryptionService transactionIdEncryptionService)
+    public TransactionService(ITransactionRepository transactionRepository)
     {
-        _transactionIdEncryptionService = transactionIdEncryptionService;
         _transactionRepository = transactionRepository;
     }
 
@@ -53,7 +50,7 @@ public class TransactionService
 
         return new TransactionResponseDto
         {
-            Id = _transactionIdEncryptionService.Encrypt(transaction.Id),
+            Id = transaction.PublicId,
             Description = transaction.Description,
             Amount = transaction.Amount,
             Category = transaction.Category,
@@ -69,7 +66,7 @@ public class TransactionService
 
         return transactions.Select(t => new TransactionResponseDto
         {
-            Id = _transactionIdEncryptionService.Encrypt(t.Id),
+            Id = t.PublicId,
             Description = t.Description,
             Amount = t.Amount,
             Category = t.Category,
@@ -78,24 +75,17 @@ public class TransactionService
         }).ToList();
     }
 
-    public async Task<TransactionResponseDto?> GetTransactionByIdAsync(Guid userId, string transactionId)
+    public async Task<TransactionResponseDto?> GetTransactionByIdAsync(Guid userId, Guid transactionId)
     {
-
-        var id = _transactionIdEncryptionService.Decrypt(transactionId);
-
-        Console.WriteLine($"Encrypted ID: {transactionId}");
-        Console.WriteLine($"Decrypted ID: {id}");
-        Console.WriteLine($"User ID: {userId}");
-
         var transaction = await _transactionRepository
-            .GetByIdAsync(id, userId);
+            .GetByIdAsync(transactionId, userId);
 
         if (transaction == null)
             return null;
 
         return new TransactionResponseDto
         {
-            Id = _transactionIdEncryptionService.Encrypt(transaction.Id),
+            Id = transaction.PublicId,
             Description = transaction.Description,
             Amount = transaction.Amount,
             Category = transaction.Category,
@@ -106,14 +96,12 @@ public class TransactionService
 
     public async Task<TransactionResponseDto?> UpdateTransactionAsync(
         Guid userId,
-        string transactionId,
+        Guid transactionId,
         UpdateTransactionDto dto)
     {
 
-        var id = _transactionIdEncryptionService.Decrypt(transactionId);
-
         var transaction = await _transactionRepository
-            .GetByIdAsync(id, userId);
+            .GetByIdAsync(transactionId, userId);
 
         if (transaction == null)
             return null;
@@ -141,10 +129,11 @@ public class TransactionService
         transaction.TransactionDate = dto.TransactionDate;
 
         await _transactionRepository.UpdateAsync(transaction);
+        var id = transactionId;
 
         return new TransactionResponseDto
         {
-            Id = _transactionIdEncryptionService.Encrypt(transaction.Id),
+            Id = id,
             Description = transaction.Description,
             Amount = transaction.Amount,
             Category = transaction.Category,
@@ -155,12 +144,11 @@ public class TransactionService
 
     public async Task<bool> DeleteTransactionAsync(
         Guid userId,
-        string transactionId)
+        Guid transactionId)
     {
-        var id = _transactionIdEncryptionService.Decrypt(transactionId);
 
         var transaction = await _transactionRepository
-            .GetByIdAsync(id, userId);
+            .GetByIdAsync(transactionId, userId);
 
         if (transaction == null)
             return false;

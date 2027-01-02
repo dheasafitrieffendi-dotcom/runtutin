@@ -31,8 +31,8 @@ public class TransactionController : ControllerBase
     }
 
     // GET: api/transaction/{id}
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(string id)
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetById(Guid id)
     {
         var userId = GetUserId();
 
@@ -91,9 +91,9 @@ public class TransactionController : ControllerBase
     }
 
     // PUT: api/transaction/{id}
-    [HttpPut("{id}")]
+    [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(
-        string id,
+        Guid id,
         [FromBody] UpdateTransactionDto dto
     )
     {
@@ -116,8 +116,8 @@ public class TransactionController : ControllerBase
     }
 
     // DELETE: api/transaction/{id}
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> Delete(string id)
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id)
     {
         var userId = GetUserId();
 
