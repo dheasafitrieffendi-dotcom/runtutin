@@ -23,7 +23,7 @@ public class TransactionController : ControllerBase
     {
         // Temporary user ID for development
         // later, this will come from JWT authentication
-        var userId = Guid.Parse("11111111-1111-1111-1111-111111111111");
+        var userId = GetUserId();
         var transaction = await _transactionService
             .GetTransactionsAsync(userId);
         return Ok(transaction);
@@ -31,8 +31,8 @@ public class TransactionController : ControllerBase
     }
 
     // GET: api/transaction/{id}
-    [HttpGet("{id:guid}")]
-    public async Task<IActionResult> GetById(Guid id)
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetById(string id)
     {
         var userId = GetUserId();
 
@@ -80,11 +80,8 @@ public class TransactionController : ControllerBase
             .CreateTransactionAsync(userId, dto);
             return CreatedAtAction(
                 nameof(GetById),
-                new
-                {
-                    id = result.Id
-                },
-        result
+                new { id = result.Id },
+                result
             );
         }
         catch (ArgumentException ex)
@@ -94,9 +91,9 @@ public class TransactionController : ControllerBase
     }
 
     // PUT: api/transaction/{id}
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id}")]
     public async Task<IActionResult> Update(
-        Guid id,
+        string id,
         [FromBody] UpdateTransactionDto dto
     )
     {
@@ -119,8 +116,8 @@ public class TransactionController : ControllerBase
     }
 
     // DELETE: api/transaction/{id}
-    [HttpDelete("{id:guid}")]
-    public async Task<IActionResult> Delete(Guid id)
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(string id)
     {
         var userId = GetUserId();
 

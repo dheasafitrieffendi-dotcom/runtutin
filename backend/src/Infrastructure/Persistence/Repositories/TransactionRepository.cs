@@ -27,10 +27,10 @@ public class TransactionRepository : ITransactionRepository
             .ToListAsync();
     }
 
-    public async Task<Transaction?> GetByIdAsync(Guid transactionId, Guid userId)
+    public async Task<Transaction?> GetByIdAsync(long transactionId, Guid userId)
     {
         return await _context.Transactions
-            .FirstOrDefaultAsync(t => t.UserId == userId && t.Id == transactionId);
+            .FirstOrDefaultAsync(t => t.UserId == userId);
     }
 
     public async Task UpdateAsync(Transaction transaction)

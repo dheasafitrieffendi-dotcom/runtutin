@@ -2,15 +2,18 @@ using Application.DTOs;
 using Application.Interfaces;
 using Domain.Entities;
 using Domain.Enum;
+using Application.Services;
 
 namespace Application.Services;
 
 public class TransactionService
 {
     private readonly ITransactionRepository _transactionRepository;
+    private readonly TransactionIdEncryptionService _transactionIdEncryptionService;
 
-    public TransactionService(ITransactionRepository transactionRepository)
+    public TransactionService(ITransactionRepository transactionRepository, TransactionIdEncryptionService transactionIdEncryptionService)
     {
+        _transactionIdEncryptionService = transactionIdEncryptionService;
         _transactionRepository = transactionRepository;
     }
 
@@ -37,7 +40,6 @@ public class TransactionService
 
         var transaction = new Transaction
         {
-            Id = Guid.NewGuid(),
             UserId = userId,
             Description = dto.Description,
             Amount = dto.Amount,
@@ -51,7 +53,7 @@ public class TransactionService
 
         return new TransactionResponseDto
         {
-            Id = transaction.Id,
+            Id = _transactionIdEncryptionService.Encrypt(transaction.Id),
             Description = transaction.Description,
             Amount = transaction.Amount,
             Category = transaction.Category,
@@ -67,7 +69,7 @@ public class TransactionService
 
         return transactions.Select(t => new TransactionResponseDto
         {
-            Id = t.Id,
+            Id = _transactionIdEncryptionService.Encrypt(t.Id),
             Description = t.Description,
             Amount = t.Amount,
             Category = t.Category,
@@ -76,17 +78,24 @@ public class TransactionService
         }).ToList();
     }
 
-    public async Task<TransactionResponseDto?> GetTransactionByIdAsync(Guid userId, Guid transactionId)
+    public async Task<TransactionResponseDto?> GetTransactionByIdAsync(Guid userId, string transactionId)
     {
+
+        var id = _transactionIdEncryptionService.Decrypt(transactionId);
+
+        Console.WriteLine($"Encrypted ID: {transactionId}");
+        Console.WriteLine($"Decrypted ID: {id}");
+        Console.WriteLine($"User ID: {userId}");
+
         var transaction = await _transactionRepository
-            .GetByIdAsync(transactionId, userId);
+            .GetByIdAsync(id, userId);
 
         if (transaction == null)
             return null;
 
         return new TransactionResponseDto
         {
-            Id = transaction.Id,
+            Id = _transactionIdEncryptionService.Encrypt(transaction.Id),
             Description = transaction.Description,
             Amount = transaction.Amount,
             Category = transaction.Category,
@@ -97,11 +106,14 @@ public class TransactionService
 
     public async Task<TransactionResponseDto?> UpdateTransactionAsync(
         Guid userId,
-        Guid transactionId,
+        string transactionId,
         UpdateTransactionDto dto)
     {
+
+        var id = _transactionIdEncryptionService.Decrypt(transactionId);
+
         var transaction = await _transactionRepository
-            .GetByIdAsync(transactionId, userId);
+            .GetByIdAsync(id, userId);
 
         if (transaction == null)
             return null;
@@ -132,7 +144,7 @@ public class TransactionService
 
         return new TransactionResponseDto
         {
-            Id = transaction.Id,
+            Id = _transactionIdEncryptionService.Encrypt(transaction.Id),
             Description = transaction.Description,
             Amount = transaction.Amount,
             Category = transaction.Category,
@@ -143,10 +155,12 @@ public class TransactionService
 
     public async Task<bool> DeleteTransactionAsync(
         Guid userId,
-        Guid transactionId)
+        string transactionId)
     {
+        var id = _transactionIdEncryptionService.Decrypt(transactionId);
+
         var transaction = await _transactionRepository
-            .GetByIdAsync(transactionId, userId);
+            .GetByIdAsync(id, userId);
 
         if (transaction == null)
             return false;

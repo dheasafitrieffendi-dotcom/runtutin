@@ -8,7 +8,7 @@ public interface ITransactionRepository
 
     Task<List<Transaction>> GetAllByUserIdAsync(Guid userId);
 
-    Task<Transaction?> GetByIdAsync(Guid id, Guid userId);
+    Task<Transaction?> GetByIdAsync(long id, Guid userId);
 
     Task UpdateAsync(Transaction transaction);
 

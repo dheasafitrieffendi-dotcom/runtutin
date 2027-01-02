@@ -72,6 +72,8 @@ builder.Services.AddScoped<
     TransactionRepository
 >();
 
+builder.Services.AddScoped<TransactionIdEncryptionService>();
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")

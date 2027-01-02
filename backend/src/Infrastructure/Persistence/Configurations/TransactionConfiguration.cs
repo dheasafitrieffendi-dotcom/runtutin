@@ -11,6 +11,12 @@ public class TransactionConfiguration
     {
         builder.HasKey(x => x.Id);
 
+        builder.Property(x => x.Id)
+            .UseIdentityAlwaysColumn();
+
+        builder.HasIndex(x => x.PublicId)
+            .IsUnique();
+
         builder.Property(x => x.Description)
             .IsRequired()
             .HasMaxLength(200);
