@@ -66,6 +66,7 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 builder.Services.AddScoped<TransactionService>();
+builder.Services.AddScoped<DashboardService>();
 
 builder.Services.AddScoped<
     ITransactionRepository,
@@ -78,7 +79,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
+builder.Services.AddScoped<
+    IDashboardRepository,
+    DashboardRepository>();
 
+builder.Services.AddScoped<DashboardService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<UserService>();
 
